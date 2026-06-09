@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل الاستضافة - منصة User Health</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', Tahoma, Arial, sans-serif; background: #0f172a; color: #e2e8f0; direction: rtl; }
+  .page { max-width: 900px; margin: 0 auto; padding: 40px 24px; }
+  h1 { font-size: 2rem; color: #38bdf8; text-align: center; margin-bottom: 8px; }
+  .subtitle { text-align: center; color: #94a3b8; margin-bottom: 40px; font-size: 1rem; }
+  .alert { background: #1e293b; border: 1px solid #ef4444; border-radius: 12px; padding: 16px 20px; margin-bottom: 32px; }
+  .alert-title { color: #ef4444; font-weight: 700; margin-bottom: 6px; font-size: 1rem; }
+  .alert p { color: #cbd5e1; font-size: 0.9rem; line-height: 1.6; }
+  .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-bottom: 40px; }
+  .option-card { background: #1e293b; border-radius: 14px; padding: 24px; border: 2px solid #334155; }
+  .option-card.recommended { border-color: #10b981; }
+  .option-card.free { border-color: #6366f1; }
+  .badge { display: inline-block; font-size: 0.7rem; font-weight: 700; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+  .badge-green { background: #064e3b; color: #34d399; }
+  .badge-purple { background: #312e81; color: #a5b4fc; }
+  .badge-blue { background: #1e3a5f; color: #60a5fa; }
+  .option-card h2 { font-size: 1.2rem; color: #f1f5f9; margin-bottom: 8px; }
+  .option-card .price { font-size: 1.5rem; font-weight: 700; color: #38bdf8; margin-bottom: 8px; }
+  .option-card p { color: #94a3b8; font-size: 0.88rem; line-height: 1.6; }
+  .section { background: #1e293b; border-radius: 14px; padding: 28px; margin-bottom: 24px; border: 1px solid #334155; }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .section-header .icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+  .icon-green { background: #064e3b; }
+  .icon-purple { background: #312e81; }
+  .icon-blue { background: #1e3a5f; }
+  .section h2 { font-size: 1.3rem; color: #f1f5f9; }
+  .section .tag { font-size: 0.75rem; color: #94a3b8; }
+  .steps { list-style: none; counter-reset: steps; }
+  .steps li { counter-increment: steps; display: flex; gap: 14px; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid #1e3a5f; }
+  .steps li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .step-num { min-width: 30px; height: 30px; background: #0f3460; color: #60a5fa; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; margin-top: 2px; }
+  .step-content h3 { color: #e2e8f0; font-size: 0.95rem; margin-bottom: 4px; }
+  .step-content p { color: #94a3b8; font-size: 0.85rem; line-height: 1.5; }
+  code { background: #0f172a; color: #34d399; padding: 2px 8px; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.85rem; }
+  .code-block { background: #0f172a; border: 1px solid #1e3a5f; border-radius: 10px; padding: 16px 18px; margin: 10px 0; direction: ltr; text-align: left; }
+  .code-block pre { color: #a5f3fc; font-family: 'Courier New', monospace; font-size: 0.88rem; line-height: 1.7; white-space: pre-wrap; }
+  .code-block .comment { color: #64748b; }
+  .providers { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+  .provider-chip { background: #0f172a; border: 1px solid #334155; border-radius: 8px; padding: 6px 14px; font-size: 0.82rem; color: #cbd5e1; }
+  .provider-chip a { color: #60a5fa; text-decoration: none; }
+  .note { background: #172554; border-right: 4px solid #3b82f6; border-radius: 0 8px 8px 0; padding: 12px 16px; margin: 12px 0; }
+  .note p { color: #bfdbfe; font-size: 0.87rem; line-height: 1.5; }
+  .env-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.85rem; }
+  .env-table th { background: #0f172a; color: #94a3b8; padding: 8px 12px; text-align: right; border-bottom: 1px solid #1e3a5f; }
+  .env-table td { padding: 8px 12px; border-bottom: 1px solid #1e3a5f; color: #cbd5e1; font-family: 'Courier New', monospace; }
+  .env-table td:first-child { color: #38bdf8; }
+  .divider { border: none; border-top: 1px solid #1e3a5f; margin: 32px 0; }
+  .footer { text-align: center; color: #475569; font-size: 0.82rem; margin-top: 40px; padding-top: 24px; border-top: 1px solid #1e3a5f; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <h1>🌐 دليل رفع المشروع على الاستضافة</h1>
+  <p class="subtitle">منصة User Health — دليل شامل لجميع أنواع الاستضافة</p>
+
+  <div class="alert">
+    <div class="alert-title">⚠️ ملاحظة مهمة</div>
+    <p>
+      هذا المشروع يعتمد على <strong>Node.js + MySQL</strong> في الـ Backend.
+      لا يعمل على الاستضافة المشتركة العادية (PHP فقط / cPanel عادي).
+      يحتاج إلى خادم يدعم Node.js — الخيارات التالية كلها متاحة وسهلة.
+    </p>
+  </div>
+
+  <!-- Options Overview -->
+  <div class="options-grid">
+    <div class="option-card recommended">
+      <span class="badge badge-green">✅ الأفضل والأسهل</span>
+      <h2>🖥️ VPS مع Docker</h2>
+      <div class="price">$4–6 / شهر</div>
+      <p>سيرفر خاص — العميل يرفع الملف ويشغّل أمرين فقط. كل شيء (قاعدة بيانات + Backend + Frontend) يعمل تلقائياً.</p>
+    </div>
+    <div class="option-card free">
+      <span class="badge badge-purple">💜 مجاني تماماً</span>
+      <h2>☁️ Railway + Netlify</h2>
+      <div class="price">$0 / شهر</div>
+      <p>Backend على Railway (مجاني)، Frontend على Netlify (مجاني). مناسب للمشاريع الصغيرة والتجريبية.</p>
+    </div>
+    <div class="option-card">
+      <span class="badge badge-blue">🔵 متوسط</span>
+      <h2>Render / Fly.io</h2>
+      <div class="price">$0–7 / شهر</div>
+      <p>منصات سحابية تدعم Docker — سهلة الإعداد، تعمل مع ملف docker-compose مباشرة.</p>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Option 1: VPS -->
+  <div class="section">
+    <div class="section-header">
+      <div class="icon icon-green">🖥️</div>
+      <div>
+        <h2>الخيار الأول: VPS + Docker (الأفضل والأسهل)</h2>
+        <div class="tag">مدة الإعداد: 10 دقائق فقط</div>
+      </div>
+    </div>
+
+    <p style="color:#94a3b8; margin-bottom:16px; font-size:0.9rem;">يعمل مع أي VPS يشغّل Ubuntu 20.04 أو أحدث. كل شيء مُعدّ مسبقاً في الملفات.</p>
+
+    <div style="margin-bottom:14px;">
+      <strong style="color:#e2e8f0; font-size:0.9rem;">مزودو VPS المُوصى بهم:</strong>
+      <div class="providers">
+        <div class="provider-chip">🐳 DigitalOcean — $6/شهر</div>
+        <div class="provider-chip">🚀 Hostinger VPS — $4/شهر</div>
+        <div class="provider-chip">⚡ Contabo — $5/شهر</div>
+        <div class="provider-chip">☁️ Vultr — $6/شهر</div>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>اشترِ VPS Ubuntu 20.04 أو 22.04</h3>
+          <p>أي من المزودين أعلاه — اختر الخطة الأرخص (1 CPU / 2GB RAM يكفي). ستحصل على IP وكلمة مرور root.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>ارفع ملف ZIP على السيرفر</h3>
+          <p>استخدم FileZilla أو WinSCP. ارفع ملف <code>UserHealth-Client-Delivery.zip</code> إلى مجلد <code>/root/</code></p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>اتصل بالسيرفر عبر SSH وشغّل الأوامر</h3>
+          <div class="code-block"><pre><span class="comment"># تثبيت Docker (مرة واحدة فقط)</span>
+curl -fsSL https://get.docker.com | sh
+apt install -y docker-compose-plugin
+
+<span class="comment"># فك ضغط الملف</span>
+unzip UserHealth-Client-Delivery.zip
+cd "user-health (1)"
+
+<span class="comment"># تشغيل كل شيء</span>
+docker compose up --build -d</pre></div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>انتهى! افتح المتصفح</h3>
+          <p>بعد 3-5 دقائق يكون كل شيء جاهزاً. افتح: <code>http://IP_ADDRESS</code></p>
+        </div>
+      </li>
+    </ol>
+
+    <div class="note">
+      <p>💡 <strong>لإضافة دومين:</strong> اشتري دومين من Namecheap أو GoDaddy، وجّهه على IP السيرفر، وثبّت Nginx + Let's Encrypt للـ HTTPS المجاني.</p>
+    </div>
+  </div>
+
+  <!-- Option 2: Railway + Netlify -->
+  <div class="section">
+    <div class="section-header">
+      <div class="icon icon-purple">☁️</div>
+      <div>
+        <h2>الخيار الثاني: Railway (Backend) + Netlify (Frontend)</h2>
+        <div class="tag">مجاني تماماً — مدة الإعداد: 20 دقيقة</div>
+      </div>
+    </div>
+
+    <strong style="color:#c4b5fd; display:block; margin-bottom:14px;">الخطوة أولاً: Backend على Railway</strong>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>سجّل في railway.app</h3>
+          <p>ادخل على <code>railway.app</code> وسجّل بحساب GitHub</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>أنشئ مشروع جديد</h3>
+          <p>اضغط <strong>New Project → Deploy from GitHub repo</strong> واختر مستودع <code>USERHEALTH</code></p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>أضف قاعدة بيانات MySQL</h3>
+          <p>داخل المشروع: <strong>New → Database → MySQL</strong> — سيعطيك رابط الاتصال تلقائياً</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>اضبط متغيرات البيئة في Railway</h3>
+          <p>اذهب إلى <strong>Variables</strong> وأضف:</p>
+          <table class="env-table">
+            <tr><th>المتغير</th><th>القيمة</th></tr>
+            <tr><td>ROOT_DIR</td><td>server</td></tr>
+            <tr><td>JWT_SECRET</td><td>uh_jwt_8f3k2m9x1p5q7w4n6r0t_userhealth_2025_secure</td></tr>
+            <tr><td>REFRESH_SECRET</td><td>uh_ref_4d7j1n8s2v5y9b3e6h0l_userhealth_2025_secure</td></tr>
+            <tr><td>JWT_EXPIRES_IN</td><td>15m</td></tr>
+            <tr><td>REFRESH_EXPIRES_IN</td><td>7d</td></tr>
+            <tr><td>NODE_ENV</td><td>production</td></tr>
+            <tr><td>FRONTEND_URL</td><td>https://YOUR_NETLIFY_URL.netlify.app</td></tr>
+          </table>
+          <p style="color:#94a3b8; font-size:0.83rem; margin-top:6px;">DATABASE_URL يُضاف تلقائياً من قاعدة البيانات.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>احصل على رابط الـ Backend</h3>
+          <p>من <strong>Settings → Domains</strong> — ستحصل على رابط مثل: <code>https://userhealth-api.up.railway.app</code></p>
+        </div>
+      </li>
+    </ol>
+
+    <strong style="color:#c4b5fd; display:block; margin: 24px 0 14px;">الخطوة ثانياً: Frontend على Netlify</strong>
+    <ol class="steps">
+      <li>
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>سجّل في netlify.com</h3>
+          <p>ادخل على <code>netlify.com</code> وسجّل بحساب GitHub</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>ربط GitHub</h3>
+          <p><strong>New site → Import an existing project → GitHub → USERHEALTH</strong></p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>اضبط إعدادات البناء</h3>
+          <div class="code-block"><pre>Build command:   npm run build
+Publish dir:     dist</pre></div>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>أضف متغير بيئة واحد</h3>
+          <p>في <strong>Site settings → Environment variables</strong>:</p>
+          <table class="env-table">
+            <tr><th>المتغير</th><th>القيمة</th></tr>
+            <tr><td>VITE_API_URL</td><td>https://YOUR_RAILWAY_URL.up.railway.app/api</td></tr>
+          </table>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>اضغط Deploy — انتهى!</h3>
+          <p>Netlify سيبني ويرفع الموقع. ستحصل على رابط مثل: <code>https://userhealth.netlify.app</code></p>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <!-- Credentials -->
+  <div class="section">
+    <div class="section-header">
+      <div class="icon icon-blue">🔑</div>
+      <div>
+        <h2>بيانات الدخول الافتراضية</h2>
+        <div class="tag">غيّرها فور تسجيل الدخول الأول</div>
+      </div>
+    </div>
+    <table class="env-table">
+      <tr><th>الدور</th><th>البريد الإلكتروني</th><th>كلمة المرور</th></tr>
+      <tr><td>مدير النظام</td><td>admin@userhealth.com</td><td>Password123!</td></tr>
+      <tr><td>طبيب</td><td>doctor@userhealth.com</td><td>Password123!</td></tr>
+      <tr><td>مختبر</td><td>lab@userhealth.com</td><td>Password123!</td></tr>
+      <tr><td>محامي</td><td>lawyer@userhealth.com</td><td>Password123!</td></tr>
+      <tr><td>موظف</td><td>emp@userhealth.com</td><td>Password123!</td></tr>
+    </table>
+  </div>
+
+  <!-- FAQ -->
+  <div class="section">
+    <div class="section-header">
+      <div class="icon icon-green">❓</div>
+      <div>
+        <h2>أسئلة شائعة</h2>
+      </div>
+    </div>
+    <ol class="steps">
+      <li>
+        <div class="step-num">؟</div>
+        <div class="step-content">
+          <h3>هل يعمل على Hostinger Shared Hosting؟</h3>
+          <p>لا — الاستضافة المشتركة العادية تدعم PHP فقط. تحتاج إلى Hostinger <strong>VPS</strong> أو Business Cloud الذي يدعم Node.js.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">؟</div>
+        <div class="step-content">
+          <h3>كيف أجدد قاعدة البيانات (إعادة ضبط المصنع)؟</h3>
+          <p>على VPS: <code>docker compose down -v && docker compose up -d</code> — سيحذف كل البيانات ويبدأ من جديد.</p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">؟</div>
+        <div class="step-content">
+          <h3>كيف أوقف المنصة مؤقتاً؟</h3>
+          <p><code>docker compose stop</code> — وللتشغيل من جديد: <code>docker compose start</code></p>
+        </div>
+      </li>
+      <li>
+        <div class="step-num">؟</div>
+        <div class="step-content">
+          <h3>كيف أعمل نسخة احتياطية من البيانات؟</h3>
+          <div class="code-block"><pre>docker exec userhealth_db mysqldump -uroot -pUserHealth2025! userhealth > backup.sql</pre></div>
+        </div>
+      </li>
+    </ol>
+  </div>
+
+  <div class="footer">
+    <p>منصة User Health — نظام إدارة الصحة المهنية</p>
+    <p style="margin-top:6px;">للدعم الفني: راجع ملف DELIVERY.html</p>
+  </div>
+
+</div>
+</body>
+</html>
