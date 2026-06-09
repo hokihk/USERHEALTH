@@ -11,6 +11,7 @@ import appointmentRoutes from './routes/appointments.js';
 import certificateRoutes from './routes/certificates.js';
 import notificationRoutes from './routes/notifications.js';
 import documentRoutes from './routes/documents.js';
+import doctorRoutes from './routes/doctors.js';
 import { errorHandler } from './middleware/errorHandler.js';
 
 const app = express();
@@ -34,6 +35,7 @@ app.use('/api/appointments', appointmentRoutes);
 app.use('/api/certificates', certificateRoutes);
 app.use('/api/notifications', notificationRoutes);
 app.use('/api/documents', documentRoutes);
+app.use('/api/doctors', doctorRoutes);
 
 app.use(errorHandler);
 

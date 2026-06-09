@@ -7,6 +7,7 @@ import { labService } from '@/src/services/lab.service.ts';
 import { appointmentService } from '@/src/services/appointment.service.ts';
 import { certificateService } from '@/src/services/certificate.service.ts';
 import { notificationService } from '@/src/services/notification.service.ts';
+import { doctorService } from '@/src/services/doctor.service.ts';
 
 // ─── Entity Types ────────────────────────────────────────────────────────────
 
@@ -141,7 +142,7 @@ function mapEmp(e: any): Employee {
     company: e.company, department: e.department, site: e.site, team: e.team,
     age: e.age, email: e.email,
     lastExamDate: e.lastExamDate ? new Date(e.lastExamDate).toISOString().split('T')[0] : '-',
-    nextCheck: e.nextCheckDate ? new Date(e.nextCheckDate).toISOString().split('T')[0] : '-',
+    nextCheck: e.nextCheck ? new Date(e.nextCheck).toISOString().split('T')[0] : '-',
     medicalHistory: [], nextAppointment: undefined,
   };
 }
@@ -192,8 +193,8 @@ function mapLabReq(l: any): LabRequest {
     testType: l.testType, laboratoryName: l.laboratoryName ?? '',
     priority: mapLabPriority(l.priority), status: mapLabStatus(l.status),
     createdDate: new Date(l.createdAt).toISOString().split('T')[0],
-    result: l.result ?? undefined, referenceRange: l.referenceRange ?? undefined,
-    analyzedDate: l.analyzedAt ? new Date(l.analyzedAt).toISOString().split('T')[0] : undefined,
+    result: l.interpretation ?? undefined, referenceRange: l.referenceRange ?? undefined,
+    analyzedDate: l.completedAt ? new Date(l.completedAt).toISOString().split('T')[0] : undefined,
   };
 }
 
@@ -217,6 +218,13 @@ function mapCert(c: any): MedicalCertificate {
     expiryDate: c.expiryDate ? new Date(c.expiryDate).toISOString().split('T')[0] : '-',
     status: st[c.status] ?? 'Active',
     signatureHash: c.signatureHash ?? `SHA256://cert-${c.id}`,
+  };
+}
+
+function mapDoctor(d: any): Doctor {
+  return {
+    id: d.id, name: d.name, specialty: d.specialty, email: d.email,
+    workload: 0, status: 'Available', rating: 4.5,
   };
 }
 
@@ -372,13 +380,14 @@ export const useStore = create<AppStore>()(persist((set, get) => ({
   loadData: async () => {
     set({ loading: true });
     try {
-      const [emps, exams, labs, appts, certs, notifs] = await Promise.all([
+      const [emps, exams, labs, appts, certs, notifs, docs] = await Promise.all([
         employeeService.list(),
         examService.list(),
         labService.list(),
         appointmentService.list(),
         certificateService.list(),
         notificationService.list(),
+        doctorService.list(),
       ]);
       set({
         employees:    (emps   as any[]).map(mapEmp),
@@ -387,6 +396,7 @@ export const useStore = create<AppStore>()(persist((set, get) => ({
         appointments: (appts  as any[]).map(mapAppt),
         certificates: (certs  as any[]).map(mapCert),
         notifications:(notifs as any[]).map(mapNotif),
+        doctors:      (docs   as any[]).map(mapDoctor),
         loading: false,
       });
     } catch {
@@ -530,7 +540,7 @@ export const useStore = create<AppStore>()(persist((set, get) => ({
       toasts: [...state.toasts, { id: `toast-${Date.now()}`, message: `Results submitted for ${req?.patientName || 'Patient'}`, type: 'success' }],
     }));
 
-    labService.updateStatus(labRequestId, 'RESULT_UPLOADED').catch(console.error);
+    labService.submitResult(labRequestId, result).catch(console.error);
   },
 
   submitDecision: (examId, decision) => {
@@ -589,6 +599,15 @@ export const useStore = create<AppStore>()(persist((set, get) => ({
     if (doctor) {
       appointmentService.create({ employeeId, doctorId: doctor.id, date }).then(saved => {
         set(s => ({ appointments: s.appointments.map(a => a.id === tempId ? mapAppt(saved) : a) }));
+      }).catch(console.error);
+    } else {
+      doctorService.list().then((freshDocs: any[]) => {
+        const d = freshDocs.find((x: any) => x.name === doctorName) ?? freshDocs[0];
+        if (d) {
+          appointmentService.create({ employeeId, doctorId: d.id, date }).then(saved => {
+            set(s => ({ appointments: s.appointments.map(a => a.id === tempId ? mapAppt(saved) : a) }));
+          }).catch(console.error);
+        }
       }).catch(console.error);
     }
   },

@@ -162,6 +162,8 @@ model LabRequest {
   notes          String?     @db.Text
   resultFile     String?
   interpretation String?     @db.Text
+  referenceRange String?
+  laboratoryName String?
   values         Json?
   requestedBy    String
   processedBy    String?
@@ -189,12 +191,14 @@ model Certificate {
   employee     Employee          @relation(fields: [employeeId], references: [id])
   examId       String
   exam         MedicalExam       @relation(fields: [examId], references: [id])
+  type         String?
   status       CertificateStatus @default(ACTIVE)
   issuedBy     String
   issuedAt     DateTime          @default(now())
   expiryDate   DateTime
   revokedAt    DateTime?
   revokedBy    String?
+  signatureHash String?
   serialNumber String            @unique @default(uuid())
 }
 
