@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وثيقة تسليم — منصة User Health</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Tajawal', 'Segoe UI', Arial, sans-serif;
+    background: #f0f4f8;
+    color: #1a202c;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .page { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+  /* ── Cover ── */
+  .cover {
+    background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 50%, #0ea5e9 100%);
+    border-radius: 20px;
+    padding: 60px 50px;
+    color: white;
+    text-align: center;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255,255,255,0.05) 0%, transparent 50%);
+  }
+  .cover-logo {
+    width: 72px; height: 72px;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.3);
+    border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 30px; margin: 0 auto 20px;
+  }
+  .cover h1 { font-size: 38px; font-weight: 800; margin-bottom: 8px; }
+  .cover p { font-size: 17px; opacity: 0.85; margin-bottom: 30px; }
+  .cover-badges { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .badge {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 16px; border-radius: 30px;
+    font-size: 13px; font-weight: 500;
+  }
+  .cover-meta {
+    margin-top: 30px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    font-size: 13px; opacity: 0.7;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+  .card-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 20px; padding-bottom: 16px;
+    border-bottom: 2px solid #f1f5f9;
+  }
+  .card-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .card-title { font-size: 18px; font-weight: 700; color: #1e293b; }
+
+  /* Colors */
+  .blue { background: #eff6ff; color: #2563eb; }
+  .green { background: #f0fdf4; color: #16a34a; }
+  .purple { background: #faf5ff; color: #7c3aed; }
+  .orange { background: #fff7ed; color: #ea580c; }
+  .red { background: #fef2f2; color: #dc2626; }
+  .cyan { background: #ecfeff; color: #0891b2; }
+
+  /* ── Steps ── */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex; gap: 16px; margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .step-num {
+    counter-increment: step;
+    width: 32px; height: 32px;
+    background: #2563eb; color: white;
+    border-radius: 50%; display: flex;
+    align-items: center; justify-content: center;
+    font-weight: 700; font-size: 14px; flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-content { flex: 1; }
+  .step-title { font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  .step-desc { color: #64748b; font-size: 14px; }
+
+  /* ── Code blocks ── */
+  pre, code {
+    font-family: 'Courier New', monospace;
+    background: #0f172a; color: #e2e8f0;
+    border-radius: 10px; font-size: 13px;
+    direction: ltr; text-align: left;
+  }
+  pre { padding: 16px 20px; overflow-x: auto; margin: 12px 0; line-height: 1.6; }
+  code { padding: 2px 8px; border-radius: 5px; font-size: 13px; }
+  .cmd { color: #34d399; }
+  .comment { color: #64748b; }
+
+  /* ── Credentials table ── */
+  table { width: 100%; border-collapse: collapse; }
+  th {
+    background: #f8fafc; padding: 12px 16px;
+    font-weight: 700; color: #475569;
+    font-size: 13px; text-align: right;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  td {
+    padding: 12px 16px; border-bottom: 1px solid #f1f5f9;
+    font-size: 14px;
+  }
+  tr:last-child td { border: none; }
+  .role-badge {
+    display: inline-block; padding: 3px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 600;
+  }
+  .r-admin  { background: #eff6ff; color: #2563eb; }
+  .r-doctor { background: #ecfeff; color: #0891b2; }
+  .r-lab    { background: #faf5ff; color: #7c3aed; }
+  .r-lawyer { background: #fff7ed; color: #ea580c; }
+  .r-emp    { background: #f0fdf4; color: #16a34a; }
+  .pass-badge {
+    background: #0f172a; color: #34d399;
+    padding: 3px 12px; border-radius: 6px;
+    font-family: monospace; font-size: 13px;
+  }
+
+  /* ── Feature grid ── */
+  .feature-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .feature-item {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 12px; padding: 18px;
+  }
+  .feature-icon { font-size: 24px; margin-bottom: 10px; }
+  .feature-title { font-weight: 700; color: #1e293b; margin-bottom: 6px; }
+  .feature-desc { font-size: 13px; color: #64748b; }
+
+  /* ── Tech stack ── */
+  .tech-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tech-item {
+    background: #f8fafc; border: 1px solid #e2e8f0;
+    border-radius: 8px; padding: 8px 14px;
+    font-size: 13px; font-weight: 600; color: #374151;
+    display: flex; align-items: center; gap: 6px;
+  }
+
+  /* ── Alert ── */
+  .alert {
+    padding: 14px 18px; border-radius: 10px;
+    border-right: 4px solid; margin: 12px 0;
+    font-size: 14px;
+  }
+  .alert-blue { background: #eff6ff; border-color: #2563eb; color: #1e40af; }
+  .alert-green { background: #f0fdf4; border-color: #16a34a; color: #166534; }
+  .alert-yellow { background: #fffbeb; border-color: #d97706; color: #92400e; }
+
+  /* ── URL Box ── */
+  .url-box {
+    background: #0f172a; border-radius: 12px; padding: 20px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin: 16px 0; flex-wrap: wrap; gap: 10px;
+  }
+  .url-label { color: #64748b; font-size: 13px; margin-bottom: 4px; }
+  .url-value { color: #34d399; font-family: monospace; font-size: 16px; font-weight: 700; }
+
+  /* ── Section divider ── */
+  .section-label {
+    font-size: 12px; font-weight: 700; color: #94a3b8;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    margin: 32px 0 16px; display: flex; align-items: center; gap: 10px;
+  }
+  .section-label::after {
+    content: ''; flex: 1; height: 1px; background: #e2e8f0;
+  }
+
+  /* ── Footer ── */
+  .footer {
+    text-align: center; padding: 30px;
+    color: #94a3b8; font-size: 13px;
+    border-top: 1px solid #e2e8f0; margin-top: 20px;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Cover -->
+  <div class="cover">
+    <div class="cover-logo">🏥</div>
+    <h1>منصة User Health</h1>
+    <p>نظام متكامل لإدارة الصحة المهنية داخل المؤسسات</p>
+    <div class="cover-badges">
+      <span class="badge">✅ جاهز للتشغيل</span>
+      <span class="badge">🔐 JWT Authentication</span>
+      <span class="badge">🌐 عربي / إنجليزي</span>
+      <span class="badge">📄 تصدير PDF</span>
+      <span class="badge">🔔 إشعارات فورية</span>
+    </div>
+    <div class="cover-meta">
+      تاريخ التسليم: يونيو 2025 &nbsp;|&nbsp; الإصدار: 1.0.0 &nbsp;|&nbsp; النظام: Full-Stack Web Application
+    </div>
+  </div>
+
+  <!-- What is it -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon blue">💡</div>
+      <div class="card-title">ما هي المنصة؟</div>
+    </div>
+    <p style="color:#475569; margin-bottom:16px;">
+      <strong>User Health</strong> منصة رقمية متكاملة تربط بين الموظف، الطبيب، فني المختبر، المحامي، والمسؤول في نظام واحد لإدارة الصحة المهنية — من طلب الفحص الطبي حتى إصدار شهادة اللياقة للعمل.
+    </p>
+    <div class="feature-grid">
+      <div class="feature-item">
+        <div class="feature-icon">👨‍💼</div>
+        <div class="feature-title">المسؤول</div>
+        <div class="feature-desc">إدارة الموظفين والأطباء والمختبرات ومتابعة الامتثال القانوني</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👨‍⚕️</div>
+        <div class="feature-title">الطبيب</div>
+        <div class="feature-desc">إدارة المرضى والفحوصات وطلبات المختبر وإصدار الشهادات الطبية</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🔬</div>
+        <div class="feature-title">فني المختبر</div>
+        <div class="feature-desc">استقبال الطلبات ورفع نتائج التحاليل ومتابعة العينات</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">⚖️</div>
+        <div class="feature-title">المحامي</div>
+        <div class="feature-desc">إدارة القضايا القانونية ومراجعة ملفات الامتثال</div>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">👤</div>
+        <div class="feature-title">الموظف</div>
+        <div class="feature-desc">متابعة الحالة الصحية والمواعيد والوثائق والشهادات</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon purple">⚙️</div>
+      <div class="card-title">التقنيات المستخدمة</div>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-item">⚛️ React 19 + TypeScript</div>
+      <div class="tech-item">🎨 Tailwind CSS v4</div>
+      <div class="tech-item">🗄️ MySQL 8 + Prisma ORM</div>
+      <div class="tech-item">🚀 Express.js + Node.js</div>
+      <div class="tech-item">🔐 JWT Auth</div>
+      <div class="tech-item">🔔 Socket.io Real-time</div>
+      <div class="tech-item">📄 PDF Export</div>
+      <div class="tech-item">🌐 Arabic / English i18n</div>
+      <div class="tech-item">🐳 Docker Ready</div>
+    </div>
+  </div>
+
+  <!-- Requirements -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon orange">📋</div>
+      <div class="card-title">متطلبات التشغيل</div>
+    </div>
+    <div class="alert alert-yellow">
+      ⚠️ المتطلب الوحيد: <strong>Docker Desktop</strong> — يعمل على Windows و Mac و Linux
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">تثبيت Docker Desktop</div>
+          <div class="step-desc">
+            اذهب إلى <code>https://www.docker.com/products/docker-desktop</code> وثبّت التطبيق.<br>
+            بعد التثبيت تأكد من تشغيله (يظهر في شريط المهام).
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">تشغيل المنصة</div>
+          <div class="step-desc">
+            انقر نقراً مزدوجاً على ملف <code>start.bat</code> (Windows) أو <code>start.sh</code> (Mac/Linux).<br>
+            في أول مرة يستغرق 3-5 دقائق لتحميل كل شيء.
+          </div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">فتح المتصفح</div>
+          <div class="step-desc">يفتح المتصفح تلقائياً على عنوان المنصة.</div>
+        </div>
+      </div>
+    </div>
+    <div class="url-box">
+      <div>
+        <div class="url-label">رابط المنصة</div>
+        <div class="url-value">http://localhost</div>
+      </div>
+      <div>
+        <div class="url-label">رابط API</div>
+        <div class="url-value">http://localhost:5000/api</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Credentials -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon green">🔑</div>
+      <div class="card-title">بيانات الدخول</div>
+    </div>
+    <div class="alert alert-green">
+      ✅ كلمة المرور لجميع الحسابات: <span class="pass-badge">Password123!</span>
+    </div>
+    <br>
+    <table>
+      <thead>
+        <tr>
+          <th>البريد الإلكتروني</th>
+          <th>الدور</th>
+          <th>الصلاحيات</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>admin@userhealth.com</code></td>
+          <td><span class="role-badge r-admin">مسؤول النظام</span></td>
+          <td>كامل الصلاحيات</td>
+        </tr>
+        <tr>
+          <td><code>doctor@userhealth.com</code></td>
+          <td><span class="role-badge r-doctor">طبيب</span></td>
+          <td>المرضى، الفحوصات، الشهادات</td>
+        </tr>
+        <tr>
+          <td><code>lab@userhealth.com</code></td>
+          <td><span class="role-badge r-lab">فني مختبر</span></td>
+          <td>الطلبات، رفع النتائج</td>
+        </tr>
+        <tr>
+          <td><code>lawyer@userhealth.com</code></td>
+          <td><span class="role-badge r-lawyer">محامي</span></td>
+          <td>القضايا القانونية</td>
+        </tr>
+        <tr>
+          <td><code>emp@userhealth.com</code></td>
+          <td><span class="role-badge r-emp">موظف</span></td>
+          <td>المتابعة الشخصية فقط</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- GitHub -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon cyan">🐙</div>
+      <div class="card-title">مستودع الكود</div>
+    </div>
+    <div class="url-box">
+      <div>
+        <div class="url-label">GitHub Repository</div>
+        <div class="url-value">github.com/hokihk/USERHEALTH</div>
+      </div>
+    </div>
+    <div class="alert alert-blue">
+      📌 لتحديث المنصة في أي وقت: <code>git pull origin main</code> ثم <code>docker-compose up --build -d</code>
+    </div>
+  </div>
+
+  <!-- Management Commands -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon red">🛠️</div>
+      <div class="card-title">أوامر الإدارة</div>
+    </div>
+    <p style="color:#64748b; margin-bottom:16px; font-size:14px;">
+      افتح Terminal (موجه الأوامر) داخل مجلد المشروع ونفّذ:
+    </p>
+
+    <div style="margin-bottom:12px; font-weight:600; color:#374151;">▸ تشغيل المنصة</div>
+    <pre><span class="cmd">docker-compose up -d</span></pre>
+
+    <div style="margin-bottom:12px; font-weight:600; color:#374151;">▸ إيقاف المنصة</div>
+    <pre><span class="cmd">docker-compose down</span></pre>
+
+    <div style="margin-bottom:12px; font-weight:600; color:#374151;">▸ عرض السجلات (logs)</div>
+    <pre><span class="cmd">docker-compose logs -f</span></pre>
+
+    <div style="margin-bottom:12px; font-weight:600; color:#374151;">▸ إعادة تعبئة البيانات التجريبية</div>
+    <pre><span class="cmd">docker-compose exec backend npx tsx prisma/seed.ts</span></pre>
+
+    <div style="margin-bottom:12px; font-weight:600; color:#374151;">▸ واجهة إدارة قاعدة البيانات (Prisma Studio)</div>
+    <pre><span class="cmd">cd server && npx prisma studio</span>
+<span class="comment"># ثم افتح: http://localhost:5555</span></pre>
+
+    <div style="margin-bottom:12px; font-weight:600; color:#374151;">▸ حذف كل البيانات والبدء من جديد</div>
+    <pre><span class="cmd">docker-compose down -v</span>   <span class="comment"># يحذف قاعدة البيانات كاملة</span>
+<span class="cmd">docker-compose up -d</span>    <span class="comment"># يعيد التشغيل مع بيانات جديدة</span></pre>
+  </div>
+
+  <!-- Workflow -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon blue">🔄</div>
+      <div class="card-title">دورة العمل الكاملة</div>
+    </div>
+    <div style="background:#0f172a; border-radius:12px; padding:24px; color:#e2e8f0; font-family:monospace; font-size:13px; line-height:2; direction:ltr; text-align:left;">
+      <span style="color:#94a3b8">1.</span> <span style="color:#fbbf24">Admin</span> يضيف موظفاً جديداً<br>
+      <span style="color:#94a3b8">   ↓</span><br>
+      <span style="color:#94a3b8">2.</span> <span style="color:#34d399">Doctor</span> يطلب فحصاً طبياً للموظف<br>
+      <span style="color:#94a3b8">   ↓</span><br>
+      <span style="color:#94a3b8">3.</span> <span style="color:#34d399">Doctor</span> يرسل طلباً للمختبر<br>
+      <span style="color:#94a3b8">   ↓</span><br>
+      <span style="color:#94a3b8">4.</span> <span style="color:#a78bfa">Lab Tech</span> يرفع نتيجة التحليل <span style="color:#64748b">← إشعار فوري للطبيب</span><br>
+      <span style="color:#94a3b8">   ↓</span><br>
+      <span style="color:#94a3b8">5.</span> <span style="color:#34d399">Doctor</span> يُصدر قراره (Fit / Unfit)<br>
+      <span style="color:#94a3b8">   ↓</span><br>
+      <span style="color:#94a3b8">6.</span> <span style="color:#fb923c">شهادة PDF</span> تُولَّد تلقائياً<br>
+      <span style="color:#94a3b8">   ↓</span><br>
+      <span style="color:#94a3b8">7.</span> <span style="color:#f87171">Lawyer</span> يتابع أي قضية قانونية مرتبطة
+    </div>
+  </div>
+
+  <!-- Files Structure -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon orange">📁</div>
+      <div class="card-title">ملفات المشروع</div>
+    </div>
+    <pre style="font-size:12px;">user-health/
+├── <span style="color:#34d399">src/</span>               Frontend (React + TypeScript)
+│   ├── views/         صفحات لوحات التحكم (5 أدوار)
+│   ├── services/      طبقة الاتصال بالـ API
+│   ├── store.ts       إدارة الحالة العامة
+│   └── i18n.ts        الترجمة عربي / إنجليزي
+├── <span style="color:#60a5fa">server/</span>            Backend (Express + Prisma)
+│   ├── src/routes/    نقاط الـ API
+│   └── prisma/        قاعدة البيانات (Schema + Seed)
+├── <span style="color:#fbbf24">docker-compose.yml</span> تشغيل كامل المنصة
+├── <span style="color:#fbbf24">start.bat</span>          تشغيل بنقرة (Windows)
+├── <span style="color:#fbbf24">start.sh</span>           تشغيل بنقرة (Mac/Linux)
+└── <span style="color:#a78bfa">DELIVERY.html</span>      هذه الوثيقة</pre>
+  </div>
+
+  <!-- Notes -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon green">📌</div>
+      <div class="card-title">ملاحظات مهمة</div>
+    </div>
+    <div class="alert alert-yellow">
+      ⚠️ <strong>للنشر على الإنترنت (Production):</strong> يجب تغيير JWT_SECRET و MYSQL_ROOT_PASSWORD في ملف <code>docker-compose.yml</code> إلى قيم عشوائية قوية.
+    </div>
+    <div class="alert alert-blue">
+      💾 <strong>البيانات محفوظة:</strong> قاعدة البيانات تُخزَّن في Docker Volume — لا تُحذف عند إيقاف المنصة.
+    </div>
+    <div class="alert alert-green">
+      🌐 <strong>اللغة:</strong> يمكن التبديل بين العربية والإنجليزية من أي صفحة داخل المنصة.
+    </div>
+  </div>
+
+  <div class="footer">
+    منصة User Health &nbsp;·&nbsp; الإصدار 1.0.0 &nbsp;·&nbsp; جميع الحقوق محفوظة
+  </div>
+
+</div>
+</body>
+</html>

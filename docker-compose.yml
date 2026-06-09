@@ -1,0 +1,65 @@
+version: '3.8'
+
+services:
+
+  # ── MySQL Database ──────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: userhealth_db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: UserHealth2025!
+      MYSQL_DATABASE: userhealth
+      MYSQL_CHARSET: utf8mb4
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-pUserHealth2025!"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  # ── Express Backend ─────────────────────────────────────────────────────────
+  backend:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: userhealth_api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: "mysql://root:UserHealth2025!@db:3306/userhealth"
+      JWT_SECRET: "uh_jwt_8f3k2m9x1p5q7w4n6r0t_userhealth_2025_secure"
+      REFRESH_SECRET: "uh_ref_4d7j1n8s2v5y9b3e6h0l_userhealth_2025_secure"
+      JWT_EXPIRES_IN: "15m"
+      REFRESH_EXPIRES_IN: "7d"
+      PORT: "5000"
+      NODE_ENV: "production"
+      FRONTEND_URL: "http://localhost"
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - uploads_data:/app/uploads
+
+  # ── React Frontend (Nginx) ──────────────────────────────────────────────────
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: "http://localhost:5000/api"
+    container_name: userhealth_web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mysql_data:
+  uploads_data:
