@@ -1,0 +1,257 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  DOCTOR
+  LAB
+  LAWYER
+  EMPLOYEE
+}
+
+enum EmployeeStatus {
+  FIT
+  UNFIT
+  PENDING
+  WAITING_REVIEW
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum ExamStatus {
+  PENDING
+  IN_PROGRESS
+  LAB_REQUIRED
+  REVIEWING
+  COMPLETED
+}
+
+enum ExamDecision {
+  FIT_TO_WORK
+  UNFIT_FOR_WORK
+  RESTRICTED_DUTIES
+  FURTHER_TESTS_REQUIRED
+}
+
+enum LabStatus {
+  PENDING
+  IN_PROGRESS
+  RESULT_UPLOADED
+  REVIEWED
+}
+
+enum LabPriority {
+  NORMAL
+  URGENT
+  EMERGENCY
+}
+
+enum AppointmentStatus {
+  SCHEDULED
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+}
+
+enum CertificateStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+}
+
+enum CaseStatus {
+  OPEN
+  CLOSED
+  PENDING
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  password      String
+  role          Role
+  avatar        String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  refreshTokens RefreshToken[]
+  notifications Notification[]
+  auditLogs     AuditLog[]
+  documents     Document[]
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique @db.VarChar(1000)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  expiresAt DateTime?
+}
+
+model Employee {
+  id            String          @id @default(uuid())
+  name          String
+  email         String          @unique
+  jobTitle      String
+  company       String
+  department    String?
+  site          String?
+  team          String?
+  age           Int?
+  status        EmployeeStatus  @default(PENDING)
+  riskLevel     RiskLevel?
+  lastExamDate  DateTime?
+  nextCheck     DateTime?
+  medicalHistory String?        @db.Text
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+  exams         MedicalExam[]
+  appointments  Appointment[]
+  certificates  Certificate[]
+  labRequests   LabRequest[]
+  legalCases    LegalCase[]
+  documents     Document[]
+}
+
+model Doctor {
+  id           String        @id @default(uuid())
+  name         String
+  email        String        @unique
+  specialty    String
+  license      String        @unique
+  active       Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  appointments Appointment[]
+}
+
+model MedicalExam {
+  id            String       @id @default(uuid())
+  employeeId    String
+  employee      Employee     @relation(fields: [employeeId], references: [id])
+  status        ExamStatus   @default(PENDING)
+  decision      ExamDecision?
+  decisionNotes String?      @db.Text
+  notes         String?      @db.Text
+  completedAt   DateTime?
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  labRequests   LabRequest[]
+  certificates  Certificate[]
+}
+
+model LabRequest {
+  id             String      @id @default(uuid())
+  examId         String
+  exam           MedicalExam @relation(fields: [examId], references: [id])
+  employeeId     String
+  employee       Employee    @relation(fields: [employeeId], references: [id])
+  testType       String
+  priority       LabPriority @default(NORMAL)
+  status         LabStatus   @default(PENDING)
+  notes          String?     @db.Text
+  resultFile     String?
+  interpretation String?     @db.Text
+  values         Json?
+  requestedBy    String
+  processedBy    String?
+  completedAt    DateTime?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+}
+
+model Appointment {
+  id         String            @id @default(uuid())
+  employeeId String
+  employee   Employee          @relation(fields: [employeeId], references: [id])
+  doctorId   String
+  doctor     Doctor            @relation(fields: [doctorId], references: [id])
+  date       DateTime
+  status     AppointmentStatus @default(SCHEDULED)
+  notes      String?           @db.Text
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+}
+
+model Certificate {
+  id           String            @id @default(uuid())
+  employeeId   String
+  employee     Employee          @relation(fields: [employeeId], references: [id])
+  examId       String
+  exam         MedicalExam       @relation(fields: [examId], references: [id])
+  status       CertificateStatus @default(ACTIVE)
+  issuedBy     String
+  issuedAt     DateTime          @default(now())
+  expiryDate   DateTime
+  revokedAt    DateTime?
+  revokedBy    String?
+  serialNumber String            @unique @default(uuid())
+}
+
+model LegalCase {
+  id          String     @id @default(uuid())
+  employeeId  String
+  employee    Employee   @relation(fields: [employeeId], references: [id])
+  title       String
+  description String?    @db.Text
+  status      CaseStatus @default(OPEN)
+  riskLevel   RiskLevel  @default(LOW)
+  openedAt    DateTime   @default(now())
+  closedAt    DateTime?
+  closedBy    String?
+  updatedAt   DateTime   @updatedAt
+}
+
+model Document {
+  id          String   @id @default(uuid())
+  name        String
+  type        String
+  filename    String
+  size        Int
+  mimeType    String
+  employeeId  String?
+  employee    Employee? @relation(fields: [employeeId], references: [id])
+  uploadedBy  String
+  uploader    User      @relation(fields: [uploadedBy], references: [id])
+  createdAt   DateTime  @default(now())
+}
+
+model Notification {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type       String
+  title      String
+  message    String   @db.Text
+  employeeId String?
+  read       Boolean  @default(false)
+  readAt     DateTime?
+  createdAt  DateTime @default(now())
+
+  @@index([userId, read])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  action    String
+  resource  String
+  resourceId String?
+  details   Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([resource, resourceId])
+}

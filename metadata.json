@@ -1,0 +1,6 @@
+{
+  "name": "User Health",
+  "description": "A premium, multilingual SaaS healthcare platform for企業 administration and employee health management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
